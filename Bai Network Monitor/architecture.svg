@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FFB020"/>
+    </marker>
+    <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6E8C97"/>
+    </marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#1E4655" stroke-opacity=".35" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .t  { font-family: "Segoe UI", "IBM Plex Sans", Arial, sans-serif; fill: #EEF6F7; }
+    .m  { font-family: Consolas, "IBM Plex Mono", monospace; }
+    .box { fill: #102A36; stroke: #1E4655; stroke-width: 2; }
+    .zone { fill: none; stroke: #1E4655; stroke-width: 2; stroke-dasharray: 8 7; }
+    .h  { font-size: 30px; font-weight: 700; }
+    .s  { font-size: 21px; fill: #AFC7CE; }
+    .k  { font-size: 17px; fill: #6E8C97; letter-spacing: 2px; }
+    .a  { fill: #FFB020; }
+    .g  { fill: #35D6A0; }
+  </style>
+
+  <rect width="1600" height="900" fill="#08151E"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="80" y="104" class="t m k">ARCHITECTURE · PHASE 1</text>
+  <text x="80" y="156" class="t" font-size="50" font-weight="800">Bai Network Monitor</text>
+  <circle cx="1488" cy="112" r="9" class="g"/>
+  <text x="1468" y="120" class="t m s" text-anchor="end">multi-branch ISP health</text>
+
+  <!-- Branch zone -->
+  <rect x="80" y="220" width="560" height="560" rx="18" class="zone"/>
+  <text x="110" y="262" class="t m k">EACH BRANCH</text>
+
+  <rect x="120" y="290" width="480" height="150" rx="14" class="box"/>
+  <text x="150" y="340" class="t h">Python agent</text>
+  <text x="150" y="378" class="t m s">ICMP probes every 10 s · speed tests</text>
+  <text x="150" y="410" class="t m s">router client list · local buffer</text>
+
+  <!-- probe targets -->
+  <g class="t m" font-size="20">
+    <rect x="120" y="500" width="140" height="64" rx="10" class="box"/>
+    <text x="190" y="539" text-anchor="middle" fill="#EEF6F7">Router</text>
+    <rect x="290" y="500" width="140" height="64" rx="10" class="box"/>
+    <text x="360" y="539" text-anchor="middle" fill="#EEF6F7">ISP modem</text>
+    <rect x="460" y="500" width="140" height="64" rx="10" class="box"/>
+    <text x="530" y="539" text-anchor="middle" fill="#EEF6F7">Internet</text>
+  </g>
+  <path d="M190 440 V496" stroke="#6E8C97" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arm)"/>
+  <path d="M360 440 V496" stroke="#6E8C97" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arm)"/>
+  <path d="M530 440 V496" stroke="#6E8C97" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arm)"/>
+  <text x="120" y="610" class="t s">Which hop failed tells you why:</text>
+  <text x="120" y="642" class="t s">router, ISP modem or the ISP itself.</text>
+
+  <rect x="120" y="680" width="480" height="70" rx="12" fill="rgba(53,214,160,0.10)" stroke="rgba(53,214,160,0.45)" stroke-width="2"/>
+  <text x="150" y="723" class="t m" style="font-size:20px;fill:#35D6A0">local-monitor · Node · NDT7 speed test</text>
+
+  <!-- Arrow branch -> server -->
+  <path d="M640 365 H818" stroke="#FFB020" stroke-width="4" marker-end="url(#ar)"/>
+  <text x="729" y="340" class="t m a" font-size="19" text-anchor="middle">HTTPS, outbound</text>
+  <text x="735" y="396" class="t m" style="font-size:15px;fill:#6E8C97" text-anchor="middle">no inbound ports</text>
+
+  <!-- Server zone -->
+  <rect x="830" y="220" width="690" height="560" rx="18" class="zone"/>
+  <text x="860" y="262" class="t m k">CENTRAL VPS · DOCKER</text>
+
+  <rect x="870" y="290" width="610" height="190" rx="14" class="box"/>
+  <text x="900" y="340" class="t h">Next.js 16 API</text>
+  <text x="900" y="380" class="t m s">/agent/v1/enroll · /ingest · /rotate</text>
+  <text x="900" y="414" class="t m s">JSON Schema contracts · rate limits</text>
+  <text x="900" y="448" class="t m s">token rotation · audit log</text>
+
+  <rect x="870" y="520" width="280" height="110" rx="14" class="box"/>
+  <text x="900" y="566" class="t h">Postgres</text>
+  <text x="900" y="602" class="t m s">Drizzle ORM</text>
+
+  <rect x="1200" y="520" width="280" height="110" rx="14" class="box"/>
+  <text x="1230" y="566" class="t h">Dashboard</text>
+  <text x="1230" y="602" class="t m s">OTP sign-in · RBAC</text>
+
+  <path d="M1010 480 V516" stroke="#6E8C97" stroke-width="2" marker-end="url(#arm)"/>
+  <path d="M1340 480 V516" stroke="#6E8C97" stroke-width="2" marker-end="url(#arm)"/>
+
+  <text x="870" y="700" class="t s">Admins reach branch routers over Tailscale,</text>
+  <text x="870" y="732" class="t s">never through a public URL.</text>
+
+  <text x="80" y="840" class="t m k">TYPESCRIPT · PYTHON · POSTGRES · VITEST · PYTEST</text>
+</svg>

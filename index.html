@@ -665,6 +665,7 @@
     color: var(--ink); letter-spacing: -.015em;
   }
   .project-head p { color: var(--ink-2); max-width: 56ch; font-size: .97rem; margin: .55rem 0 1.1rem; }
+  .project-head p.project-date { font-family: var(--f-mono); font-size: .74rem; color: var(--amber-light); margin: .4rem 0 0; max-width: none; }
 
   .repo-link {
     display: inline-flex; align-items: center; gap: .55rem;
@@ -1465,6 +1466,41 @@
     <p class="lede reveal">Every project ships with click-through screenshots of the working app. Tap a cover to browse every screen, mobile views included, or press <kbd class="inline-kbd">/</kbd> to jump anywhere.</p>
 
     <div style="margin-top:2.6rem;">
+      <!-- Bai Network Monitor -->
+      <div class="project reveal">
+        <div class="project-head">
+          <div>
+            <h3>Bai Network Monitor</h3>
+            <p class="project-date">OJT project · Aug 3 to Nov 23, 2026</p>
+            <p>An internal platform for Bai Finance Group of Companies that shows the internet health of each Bai Philippines branch: uptime, speed, latency, packet loss, outages and their causes, and connected devices. A Python agent at each branch probes the router, the ISP modem and the internet, then pushes minute summaries over outbound-only HTTPS to a Next.js and Postgres dashboard. Cebu is the first branch.</p>
+            <p><strong>My part (team of six):</strong> the local monitor's speed test on M-Lab NDT7 (Manila servers) with a Cloudflare fallback, the Phase 0 check that the agent's ICMP probes run under Windows Task Scheduler, the team build plan, and a repo file-structure script.</p>
+            <div class="repo-row">
+              <span class="repo-link" title="Company project; source is private">
+                <img src="https://cdn.simpleicons.org/github/AFC7CE" alt=""> Private company repo
+              </span>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag">Next.js 16</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Networking</span>
+          </div>
+        </div>
+        <button type="button" class="cover-btn" onclick="openGallery('bai',0,this)">
+          <img src="Bai%20Network%20Monitor/overview.png" alt="Bai Network Monitor overview: connection status, speed, ping, jitter and uptime readings with live ping chart" loading="lazy">
+          <span class="cover-overlay">
+            <span class="view">Browse all screens →</span>
+            <span class="count" data-count-for="bai">8 images</span>
+          </span>
+        </button>
+        <p class="strip-label">Screens</p>
+        <div class="strip-wrap"><div class="project-strip" id="strip-bai"></div></div>
+      </div>
+
       <!-- Enrollment -->
       <div class="project reveal">
         <div class="project-head">
@@ -1654,11 +1690,11 @@
     <p class="eyebrow reveal">path</p>
     <h2 class="h2 reveal">Experience &amp; education</h2>
     <div class="timeline" id="timeline">
-      <div class="t-item now reveal">
-        <div class="t-date">Present</div>
+      <div class="t-item reveal">
+        <div class="t-date">Aug 3, 2026 to Nov 23, 2026</div>
         <h4>Bai Finance Group Companies</h4>
         <div class="t-role">IT / AI automation OJT trainee</div>
-        <p>Working on business automation and AI-driven workflows. Using GoHighLevel to manage CRM pipelines and building end-to-end n8n flows that connect systems and automate daily business processes.</p>
+        <p>Worked on business automation and AI-driven workflows: managed CRM pipelines in GoHighLevel and built end-to-end n8n flows that connect systems and automate daily business processes. Also part of the six-person team that built the Bai Network Monitor, where I built the M-Lab NDT7 speed test.</p>
       </div>
       <div class="t-item reveal">
         <div class="t-date">Jan 2026 to Apr 2026</div>
@@ -1761,6 +1797,16 @@
   const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 
   const galleries = {
+    bai: [
+      { src:"Bai%20Network%20Monitor/overview.png", caption:"Overview: live status, readings and 24-hour ping" },
+      { src:"Bai%20Network%20Monitor/speedtest.png", caption:"Speed test: M-Lab NDT7 (Manila) with 7-day history" },
+      { src:"Bai%20Network%20Monitor/history.png", caption:"History: outage log and hourly report" },
+      { src:"Bai%20Network%20Monitor/diagnostics.png", caption:"Diagnostics: ping, traceroute and DNS checks" },
+      { src:"Bai%20Network%20Monitor/devices.png", caption:"Devices: who is on the network" },
+      { src:"Bai%20Network%20Monitor/admin.png", caption:"Admin: staff notices and items to review" },
+      { src:"Bai%20Network%20Monitor/settings.png", caption:"Settings: network, plan and website connection" },
+      { src:"Bai%20Network%20Monitor/architecture.svg", caption:"Architecture: branch agent → VPS API → dashboard" }
+    ],
     enrollment: [
       { src:"Enrollment%20System/landingpage.png", caption:"Landing page" },
       { src:"Enrollment%20System/admindashboard.png", caption:"Admin: dashboard" },
@@ -1834,6 +1880,7 @@
   }
 
   function buildStrips(){
+    fillStrip('strip-bai','bai', galleries.bai, 0);
     fillStrip('strip-enrollment-desktop','enrollment', galleries.enrollment.slice(0,6), 0);
     fillStrip('strip-enrollment-mobile','enrollment', galleries.enrollment.slice(6), 6);
     fillStrip('strip-flight','flight', galleries.flight, 0);
@@ -2531,6 +2578,7 @@
     { t: 'Go to certificates', k: 'section', run: goTo('certs') },
     { t: 'Go to experience and education', k: 'section', run: goTo('path') },
     { t: 'Go to contact', k: 'section', run: goTo('contact') },
+    { t: 'Browse Bai Network Monitor screens', k: 'gallery', run: () => openGallery('bai', 0) },
     { t: 'Browse Enrollment System screens', k: 'gallery', run: () => openGallery('enrollment', 0) },
     { t: 'Browse Online Flight Booking screens', k: 'gallery', run: () => openGallery('flight', 0) },
     { t: 'Browse RS8 E-Commerce screens', k: 'gallery', run: () => openGallery('earlrs9ph', 0) },
